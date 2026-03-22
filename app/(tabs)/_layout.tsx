@@ -1,35 +1,65 @@
+import { Feather, Octicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs screenOptions={{
+      headerShown: false,
+      tabBarActiveTintColor: '#A3FD3E', // Ton vert fluo
+      tabBarInactiveTintColor: '#888',
+      tabBarShowLabel: true, // Garde les textes sous les icônes
+      tabBarStyle: {
+        backgroundColor: '#1C1F26', // Gris bleuté très sombre
+        borderTopWidth: 0,
+        elevation: 0,
+        position: 'absolute', // Indispensable pour décoller la barre
+        bottom: 0,           // Distance par rapport au bas de l'écran
+        left: 20,             // Marges latérales pour l'effet "flottant"
+        right: 20,            
+        height: 85,           // On augmente un peu la hauteur
+        shadowColor: '#000',  // Petite ombre pour la profondeur
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.3,
+        shadowRadius: 10,
+      },
+    }}>
       <Tabs.Screen
-        name="index"
+        name="feed"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Accueil',
+          tabBarIcon: ({ color }) => <Octicons name="home" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="friends"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Ami(e)s',
+          tabBarIcon: ({ color }) => <Feather name="users" size={24} color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="prs"
+        options={{
+          title: 'PRs',
+          tabBarIcon: ({ color }) => <Octicons name="trophy" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="validate"
+        options={{
+          title: 'Valider',
+          tabBarIcon: ({ color }) => <Feather name="check-circle" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profil',
+          tabBarIcon: ({ color }) => <Feather name="user" size={24} color={color} />,
+        }}
+      />
+      {/* On cache l'index fantôme si nécessaire */}
+      <Tabs.Screen name="index" options={{ href: null }} />
     </Tabs>
   );
 }
