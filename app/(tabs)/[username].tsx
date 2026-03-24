@@ -1,4 +1,6 @@
+import { useAuth } from '@/context/auth';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -80,10 +82,24 @@ const BestPRCard = ({ name, bodyPart, weight, icon }: any) => (
 // --- COMPOSANT PRINCIPAL (profile.tsx) ---
 
 export default function ProfileScreen() {
+  const { username } = useLocalSearchParams(); // Récupère le pseudo depuis l'URL
+  const { session } = useAuth();
   const currentLevelId = 3; // L'utilisateur est Strong (Lvl 3)
+  const router = useRouter();
+
+  const isMyProfile = session?.user.user_metadata?.username === username;
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <View style={styles.topHeader}>
+        <Text style={styles.userName}>@{username}</Text>
+        {isMyProfile && (
+           <TouchableOpacity style={styles.settingsButton} onPress={() => router.push('/settings')}>
+             <Feather name="settings" size={24} color={COLORS.textSec} />
+           </TouchableOpacity>
+        )}
+      </View>
+
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         {/* SECTION 1 : ZONE AVATAR (Placeholder) */}
@@ -242,4 +258,21 @@ const styles = StyleSheet.create({
   prName: { color: COLORS.textMain, fontSize: 17, fontWeight: '700' },
   prBodyPart: { color: COLORS.textSec, fontSize: 13, marginTop: 2 },
   prWeight: { color: COLORS.lime, fontSize: 18, fontWeight: '900' },
+  topHeader: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    zIndex: 10,
+  },
+  settingsButton: {
+    width: 45,
+    height: 45,
+    backgroundColor: COLORS.card,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
 });

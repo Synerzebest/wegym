@@ -1,8 +1,16 @@
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Feather, Octicons } from '@expo/vector-icons';
 import React from 'react';
 import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-// Données fictives des amis
+const COLORS = {
+  bg: '#0F1115',
+  card: '#1C1F26',
+  lime: '#A3FD3E',
+  border: '#262931',
+  textMain: '#FFFFFF',
+  textSec: '#94A3B8',
+};
+
 const FRIEND_FEED = [
   {
     id: '1',
@@ -11,7 +19,7 @@ const FRIEND_FEED = [
     exercise: 'Deadlift',
     value: '220 kg',
     message: 'Nouveau record perso ! La séance était intense. 🔥',
-    time: 'Il y a 12m',
+    time: '12m',
     likes: 24,
     comments: 5,
   },
@@ -22,205 +30,170 @@ const FRIEND_FEED = [
     exercise: 'Back Squat',
     value: '125 kg',
     message: 'Leg day terminé. Les 125 sont passés crème !',
-    time: 'Il y a 1h',
+    time: '1h',
     likes: 18,
     comments: 2,
   },
   {
     id: '3',
-    user: 'Jordan Lift',
-    avatar: 'https://i.pravatar.cc/150?u=jordan',
-    exercise: 'Bench Press',
-    value: '140 kg',
-    message: 'Road to 150kg. Merci pour les conseils @Alex.',
-    time: 'Il y a 3h',
-    likes: 42,
-    comments: 12,
+    user: 'Sarah Fit',
+    avatar: 'https://i.pravatar.cc/150?u=sarah',
+    exercise: 'Back Squat',
+    value: '125 kg',
+    message: 'Leg day terminé. Les 125 sont passés crème !',
+    time: '1h',
+    likes: 18,
+    comments: 2,
+  },
+  {
+    id: '4',
+    user: 'je suis homo',
+    avatar: 'https://i.pravatar.cc/150?u=sarah',
+    exercise: 'Back Squat',
+    value: '125 kg',
+    message: 'Leg day terminé. Les 125 sont passés crème !',
+    time: '1h',
+    likes: 18,
+    comments: 2,
   },
 ];
 
 export default function FeedScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        
-        {/* HEADER */}
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>Feed</Text>
-          <TouchableOpacity style={styles.iconButton}>
-            <Feather name="search" size={22} color="#FFF" />
-          </TouchableOpacity>
-        </View>
-
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-          {FRIEND_FEED.map((post) => (
-            <View key={post.id} style={styles.postCard}>
-              
-              {/* TOP : USER INFO */}
-              <View style={styles.userInfo}>
-                <Image source={{ uri: post.avatar }} style={styles.avatar} />
-                <View style={styles.userTextContainer}>
-                  <Text style={styles.userName}>{post.user}</Text>
-                  <Text style={styles.postTime}>{post.time}</Text>
-                </View>
-                <TouchableOpacity>
-                  <Feather name="more-horizontal" size={20} color="#6B7280" />
-                </TouchableOpacity>
-              </View>
-
-              {/* CENTER : ACHIEVEMENT BOX */}
-              <View style={styles.achievementBox}>
-                <View>
-                  <Text style={styles.exerciseLabel}>{post.exercise}</Text>
-                  <Text style={styles.exerciseValue}>{post.value}</Text>
-                </View>
-                <View style={styles.badge}>
-                  <MaterialCommunityIcons name="trophy-outline" size={24} color="#A3FD3E" />
-                </View>
-              </View>
-
-              {/* MESSAGE */}
-              <Text style={styles.postMessage}>{post.message}</Text>
-
-              {/* BOTTOM : ACTIONS */}
-              <View style={styles.actionRow}>
-                <View style={styles.leftActions}>
-                  <TouchableOpacity style={styles.actionButton}>
-                    <Feather name="heart" size={20} color="#FFF" />
-                    <Text style={styles.actionText}>{post.likes}</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity style={styles.actionButton}>
-                    <Feather name="message-circle" size={20} color="#FFF" />
-                    <Text style={styles.actionText}>{post.comments}</Text>
-                  </TouchableOpacity>
-                </View>
-                <TouchableOpacity>
-                  <Feather name="share-2" size={20} color="#6B7280" />
-                </TouchableOpacity>
-              </View>
-
-            </View>
-          ))}
-        </ScrollView>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Feed</Text>
+        <TouchableOpacity style={styles.searchCircle}>
+          <Feather name="search" size={20} color={COLORS.lime} />
+        </TouchableOpacity>
       </View>
+
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+        {FRIEND_FEED.map((post) => (
+          <View key={post.id} style={styles.postContainer}>
+            
+            {/* HEADER DU POST */}
+            <View style={styles.postHeader}>
+              <Image source={{ uri: post.avatar }} style={styles.avatar} />
+              <View style={styles.headerText}>
+                <Text style={styles.userName}>{post.user}</Text>
+                <Text style={styles.postTime}>{post.time}</Text>
+              </View>
+              <TouchableOpacity>
+                <Feather name="more-horizontal" size={20} color={COLORS.textSec} />
+              </TouchableOpacity>
+            </View>
+
+            {/* MESSAGE */}
+            <Text style={styles.postMessage}>{post.message}</Text>
+
+            {/* PERFORMANCE BOX (Ton identité visuelle forte) */}
+            <View style={styles.perfBox}>
+              <View style={styles.perfInfo}>
+                <Text style={styles.exerciseLabel}>{post.exercise}</Text>
+                <Text style={styles.exerciseValue}>{post.value}</Text>
+              </View>
+              <View style={styles.trophyCircle}>
+                <Octicons name="trophy" size={20} color={COLORS.bg} />
+              </View>
+            </View>
+
+            {/* ACTIONS ÉPURÉES */}
+            <View style={styles.actionRow}>
+              <TouchableOpacity style={styles.actionItem}>
+                <Feather name="heart" size={20} color={COLORS.textMain} />
+                <Text style={styles.actionNumber}>{post.likes}</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.actionItem}>
+                <Feather name="message-circle" size={20} color={COLORS.textMain} />
+                <Text style={styles.actionNumber}>{post.comments}</Text>
+              </TouchableOpacity>
+
+              <View style={{ flex: 1 }} />
+
+              <TouchableOpacity>
+                <Feather name="share-2" size={20} color={COLORS.textSec} />
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+        <View style={{ height: 100 }} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#0F1115',
-  },
-  container: {
-    flex: 1,
-    paddingHorizontal: 16,
-  },
+  safeArea: { flex: 1, backgroundColor: COLORS.bg },
+  scrollContent: { paddingBottom: 20 },
+  
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: 60,
-    marginBottom: 10,
+    paddingHorizontal: 20,
+    height: 70,
   },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: '#FFF',
-  },
-  iconButton: {
-    backgroundColor: '#1C1F26',
-    padding: 10,
-    borderRadius: 12,
-  },
-  scrollContent: {
-    paddingBottom: 40,
-    gap: 16,
-  },
-  postCard: {
-    backgroundColor: '#1C1F26',
-    borderRadius: 20,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#2D323C',
-  },
-  userInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  avatar: {
+  headerTitle: { fontSize: 32, fontWeight: '900', color: COLORS.textMain, letterSpacing: -1 },
+  searchCircle: {
     width: 44,
     height: 44,
+    backgroundColor: COLORS.card,
     borderRadius: 22,
-    backgroundColor: '#2D323C',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
-  userTextContainer: {
-    flex: 1,
-    marginLeft: 12,
+
+  postContainer: {
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
   },
-  userName: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '700',
+  postHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.card },
+  headerText: { flex: 1, marginLeft: 12 },
+  userName: { color: COLORS.textMain, fontSize: 16, fontWeight: '700' },
+  postTime: { color: COLORS.textSec, fontSize: 12, marginTop: 2 },
+
+  postMessage: {
+    color: COLORS.textMain,
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 16,
+    opacity: 0.9,
   },
-  postTime: {
-    color: '#6B7280',
-    fontSize: 12,
-  },
-  achievementBox: {
-    backgroundColor: '#0F1115',
-    borderRadius: 16,
+
+  perfBox: {
+    backgroundColor: COLORS.card,
+    borderRadius: 20,
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderLeftWidth: 4,
-    borderLeftColor: '#A3FD3E',
-    marginBottom: 12,
-  },
-  exerciseLabel: {
-    color: '#6B7280',
-    fontSize: 13,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-  },
-  exerciseValue: {
-    color: '#A3FD3E',
-    fontSize: 24,
-    fontWeight: '900',
-  },
-  badge: {
-    backgroundColor: 'rgba(163, 253, 62, 0.1)',
-    padding: 10,
-    borderRadius: 50,
-  },
-  postMessage: {
-    color: '#E5E7EB',
-    fontSize: 15,
-    lineHeight: 20,
+    borderWidth: 1,
+    borderColor: COLORS.border,
     marginBottom: 16,
   },
-  actionRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  exerciseLabel: { color: COLORS.textSec, fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
+  exerciseValue: { color: COLORS.lime, fontSize: 24, fontWeight: '900', marginTop: 2 },
+  trophyCircle: {
+    width: 40,
+    height: 40,
+    backgroundColor: COLORS.lime,
+    borderRadius: 20,
+    justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: '#2D323C',
+    shadowColor: COLORS.lime,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
   },
-  leftActions: {
-    flexDirection: 'row',
-    gap: 20,
-  },
-  actionButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  actionText: {
-    color: '#FFF',
-    fontSize: 14,
-    fontWeight: '600',
-  },
+
+  actionRow: { flexDirection: 'row', alignItems: 'center', gap: 24 },
+  actionItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  actionNumber: { color: COLORS.textMain, fontSize: 14, fontWeight: '600' },
 });
